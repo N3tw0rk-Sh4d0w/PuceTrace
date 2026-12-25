@@ -168,3 +168,8 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-v
 body:not(.motion-live):not(.signal-pulse) .streamrail::before{animation-play-state:paused}
 @keyframes railFlow{to{background-position:20px 0}}
 .streamrail::before{animation-name:railFlow}
+
+
+.architectureEntry{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #36525a;border-radius:9px;background:#1b3942;color:#dcece9;text-decoration:none;font-size:14px;font-weight:600}
+.architectureEntry:hover,.architectureEntry:focus-visible{border-color:#65dfce}
+@media(max-width:670px){.architectureEntry{font-size:11px;padding:6px 8px}}

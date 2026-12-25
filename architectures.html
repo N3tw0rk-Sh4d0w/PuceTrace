@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PuceTrace · Laboratoire architectures</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architectures.css">
+</head>
+<body class="archLab">
+<header><a class="archBrand" href="index.html"><img class="brandMark" src="icon.svg" alt=""> PuceTrace</a>
+<a class="backLink" href="index.html">← Atelier AVR</a></header>
+<main class="archMain">
+<div class="archHeading"><div class="eyebrow">LABORATOIRE PÉDAGOGIQUE</div><h1>Explorer une architecture</h1>
+<p>Suivez une opération du programme jusqu’à la mémoire ou à la broche.</p></div>
+<section class="archToolbar panel">
+<label>Puce <select id="archChip"></select></label>
+<label>Broche <select id="archPin"></select></label>
+<label>Expérience <select id="archPreset"><option value="led">Mémoire et sortie</option><option value="button">Lire une entrée</option><option value="output">Mettre une sortie à 1 puis 0</option><option value="custom" disabled>Personnalisée</option></select></label>
+<label>Signal extérieur <select id="archExternal"><option value="free">Déconnecté</option><option value="0">0 · bas</option><option value="1">1 · haut</option></select></label>
+</section>
+<p id="archPinHint" class="archNote"></p>
+<div class="archControls">
+<button id="archReset">↺ Recommencer</button><button id="archStep" class="primary">Étape suivante →</button>
+<button id="archPlay">▶ Lecture</button>
+<select id="archSpeed" aria-label="Vitesse"><option value="1400">Lent</option><option value="750" selected>Normal</option><option value="300">Rapide</option></select>
+<span id="archStatus" role="status"></span>
+</div>
+<div class="archGrid">
+<section class="panel archMap">
+<div class="panelhead"><div><div class="eyebrow">CIRCULATION</div><h2 id="archTitle">Architecture</h2></div><span id="archPhase" class="tag"></span></div>
+<div class="archMapBody">
+<div id="archGraph" class="archGraph"></div>
+<div id="archExplanation" class="archExplanation" aria-live="polite"></div>
+<div id="archNodeInfo" class="archNodeInfo"></div>
+</div>
+</section>
+<section class="panel archRegisters">
+<div class="panelhead"><div><div class="eyebrow">VALEURS</div><h2>Registres et mémoire</h2></div></div>
+<div class="archRegBody"><div id="archRegList"></div><p class="archNote">Les groupes de quatre chiffres représentent les bits, du bit 31 au bit 0. Le vert indique 1. Le cadre souligne les bits associés à la broche ou à son horloge.</p></div>
+</section>
+</div>
+<section class="panel archProgram">
+<div class="panelhead"><div><div class="eyebrow">PROGRAMME PÉDAGOGIQUE</div><h2>Suite des opérations</h2></div></div>
+<div class="archProgramBody">
+<p>Chaque ligne est une opération simplifiée. Ajoutez ou déplacez des lignes pour observer leur effet.</p>
+<div class="archAdd"><select id="archOp" aria-label="Opération à ajouter"></select><button id="archAdd">Ajouter</button></div>
+<ol id="archProgramList"></ol>
+<details><summary>Voir un exemple C correspondant</summary><p>Exemple indicatif pour les opérations choisies. Le modèle n’exécute pas ce code C.</p><pre id="archC"></pre></details>
+</div>
+</section>
+<p class="archFoot">Simulation logique pédagogique pour STM32F103C8 et ESP32 classique. Les opérations sont abstraites, sans compilation, émulation d’instructions, chronométrage matériel ni simulation électrique. Les entrées libres valent 0 par convention.</p>
+</main>
+<script src="arch-model.js"></script><script src="architectures.js"></script>
+</body>
+</html>
