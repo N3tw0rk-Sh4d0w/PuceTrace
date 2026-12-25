@@ -1,0 +1,170 @@
+.brandMark{width:40px;height:40px;display:block;border-radius:10px}
+.headmeta{flex-wrap:wrap;justify-content:flex-end}
+dialog{filter:none!important;backdrop-filter:none!important;background:#142330;color:#eaf4f6;border:1px solid #52717b;box-shadow:0 18px 55px #0006}
+dialog::backdrop{background:#07131bc9;backdrop-filter:none}
+dialog .dialoghead{position:sticky;top:0;background:inherit;z-index:2;padding-bottom:10px;border-bottom:1px solid #52717b}
+#dialogBody{color:#c9dce1;font-size:15px;line-height:1.65;max-height:68vh}
+#dialogBody b,#dialogTitle{color:#f0f9fa}
+.flashLine{display:grid;grid-template-columns:64px repeat(8,minmax(52px,1fr));gap:4px;align-items:center;border-bottom:1px solid #344955;padding:4px 0}
+.flashLine .address{font:12px var(--mono);color:#9fb9c3}
+.flashByte{border:1px solid #38515e;border-radius:5px;text-align:center;padding:3px 1px;line-height:1.35;background:#182d39;color:#e5f0f3}
+.flashByte b,.flashByte small{display:block;font-family:var(--mono)}
+.flashByte small{font-size:9px;color:#b1ccd3}
+.flashByte.current{border-color:#73e0c8;background:#1a514a}
+.sharedFull{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.sharedLabel{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sharedCircuit,.learnCircuit{background:#112c33;border:1px solid #28474c;border-radius:11px;overflow:hidden}
+.sharedCircuit svg{display:block;width:100%;max-height:220px}
+.lWire{fill:none;stroke:#63828a;stroke-width:2;stroke-linejoin:round}
+.lWire.active{stroke:#6be6c7;stroke-width:3;stroke-dasharray:7 4;animation:learnFlow .9s linear infinite}
+.lWire.return{stroke:#b8a8fc;stroke-width:2.5;stroke-dasharray:5 4;animation:learnFlow .9s linear infinite}
+@keyframes learnFlow{to{stroke-dashoffset:-22}}
+.lBox{fill:#1b3941;stroke:#6f9196;stroke-width:1.5}.lBox.on{fill:#17594f;stroke:#6be6c7}
+.lText{fill:#f0fff8;font:650 14px var(--mono)}.lSmall{fill:#c0d6d4;font:11px var(--sans)}.lValue{fill:#82f0d7;font:700 19px var(--mono)}
+#fullSharedText{color:var(--muted);font-size:13px;margin-top:7px}
+.beginner-mode #dialog{color:#19343a;background:#f6faf7;border-color:#b4cbc1}
+.beginner-mode #dialogBody{color:#3d5859}.beginner-mode #dialogBody b,.beginner-mode #dialogTitle{color:#183b3c}
+.beginner-mode #dialog button{background:#e3f0e9;color:#214f49;border-color:#b6d1c4}
+.beginner-mode #dialog .flashByte{background:#e5f1eb;color:#183b3c;border-color:#b7cec3}
+.beginner-mode #dialog .flashByte b,.beginner-mode #dialog .flashByte small{color:#214a48}
+.beginner-mode #dialog .flashByte.current{background:#bfe8d8;border-color:#087b79}
+.beginner-mode #dialog .address{color:#466760}
+.beginner-mode #dialog .dialoghead{border-color:#b4cbc1}
+body.beginner-mode.theme-dark{background:radial-gradient(ellipse at 10% 0,#193b40,transparent 55%),#101d23;color:#e1f0ed;--text:#e1f0ed;--muted:#a8c2c0;--line:#344e52;--cyan:#72e0c8;--gold:#f2bc75;--green:#72e0c8;color-scheme:dark}
+.beginner-mode.theme-dark .learnHeading h1,.beginner-mode.theme-dark h2{color:#e1f0ed}
+.beginner-mode.theme-dark .learnHeading p,.beginner-mode.theme-dark .learnHint,.beginner-mode.theme-dark .learnCodeBody p,.beginner-mode.theme-dark .lessonIntro,.beginner-mode.theme-dark .lessonFeedback,.beginner-mode.theme-dark .learnFoot,.beginner-mode.theme-dark .learnDetails,.beginner-mode.theme-dark .learnProgress,.beginner-mode.theme-dark .eyebrow{color:#a8c2c0}
+.beginner-mode.theme-dark #beginner .panel,.beginner-mode.theme-dark .learnVisual .panelhead,.beginner-mode.theme-dark .learnTask .panelhead,.beginner-mode.theme-dark .learnCodePanel .panelhead{background:#17282e;border-color:#345056}
+.beginner-mode.theme-dark .lessonNav button,.beginner-mode.theme-dark .quietLearn,.beginner-mode.theme-dark .nextLesson,.beginner-mode.theme-dark .learnDetails select{background:#20343a;color:#d4e7e2;border-color:#3c5659}
+.beginner-mode.theme-dark .lessonNav button.active,.beginner-mode.theme-dark .taskBox,.beginner-mode.theme-dark .learnResult{background:#1c393b;border-color:#3a6964;color:#d0e9e0}
+.beginner-mode.theme-dark .lessonNav .n,.beginner-mode.theme-dark .mHead,.beginner-mode.theme-dark .mCell,.beginner-mode.theme-dark .routeNode{background:#21373d;color:#c2d8d4;border-color:#3a555b}
+.beginner-mode.theme-dark .mLabel,.beginner-mode.theme-dark .taskBox p,.beginner-mode.theme-dark .learnResult b,.beginner-mode.theme-dark .learnResult,.beginner-mode.theme-dark .learnPinBadge,.beginner-mode.theme-dark .learnDetails summary,.beginner-mode.theme-dark .textLearn{color:#a5e6d6}
+.beginner-mode.theme-dark .learnPinBadge,.beginner-mode.theme-dark .routeNode.active{background:#21443f;border-color:#3f776a}
+.beginner-mode.theme-dark .mCell.one,.beginner-mode.theme-dark .lessonNav button.active .n{background:#087b79;color:#fff}
+.beginner-mode.theme-dark .learnProgress .progressTrack{background:#314b4e}
+.beginner-mode.theme-dark .lessonFeedback.success{color:#80e3c1}
+.beginner-mode.theme-dark #dialog{background:#17282e;color:#e1f0ed;border-color:#456367}
+.beginner-mode.theme-dark #dialogBody,.beginner-mode.theme-dark #dialogBody b,.beginner-mode.theme-dark #dialogTitle{color:#d5e8e4}
+.beginner-mode.theme-dark #dialog button{background:#24423f;color:#d5e8e4;border-color:#47665f}
+.beginner-mode.theme-dark #dialog .flashByte{background:#20383d;border-color:#486064}
+.beginner-mode.theme-dark #dialog .flashByte b,.beginner-mode.theme-dark #dialog .flashByte small,.beginner-mode.theme-dark #dialog .address{color:#cde6df}
+.beginner-mode.theme-dark #dialog .flashByte.current{background:#23564c;border-color:#72e0c8}
+.beginner-mode.theme-dark .learnDock{background:#1b3035;border-color:#3c5659}
+.identityPreview{display:flex;align-items:center;gap:14px;padding:10px 0}
+.identityPreview img{width:88px;height:88px}
+.identityChoices{display:grid;gap:7px;margin:9px 0}
+.identityChoices button{text-align:left;white-space:normal}
+.chipCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.chipCard{padding:10px;border:1px solid #65808a;border-radius:9px}
+.chipCard button{margin-top:6px}
+.chipLabControls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.chipLabControls label{display:flex;flex-direction:column;font-size:12px;gap:3px}
+.chipLabControls select{padding:7px;border:1px solid #65808a;border-radius:7px}
+.chipRegs{font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#102b34;color:#c6f0e4;border-radius:8px;padding:10px}
+.chipLabText{font-size:14px}
+@media(max-width:670px){
+ header{height:auto!important;min-height:58px;align-items:center;flex-wrap:wrap;padding:8px 10px!important}
+ .headmeta{gap:4px}.headmeta button{font-size:11px;padding:5px 7px}
+ .brandMark{width:32px;height:32px}.brand strong{font-size:17px}
+ .flashLine{grid-template-columns:52px repeat(4,minmax(40px,1fr))}
+ .chipCards{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.lWire{animation:none!important}}
+body.theme-light:not(.beginner-mode){color-scheme:light;--bg:#edf3f2;--panel:#fff;--panel2:#f3f7f6;--line:#c9d9d6;--text:#19373b;--muted:#526c70;--cyan:#087b79;--green:#087b56;--gold:#a35d20;background:#edf3f2;color:var(--text)}
+body.theme-light:not(.beginner-mode) header{background:#e2efea;color:#19373b;border-color:#b9d0c6}
+body.theme-light:not(.beginner-mode) .panel{background:#fff;box-shadow:0 7px 22px #173a3210}
+body.theme-light:not(.beginner-mode) button,body.theme-light:not(.beginner-mode) select,body.theme-light:not(.beginner-mode) .tag,body.theme-light:not(.beginner-mode) .chip{background:#e6f0eb;color:#214a47;border-color:#b8d0c5}
+body.theme-light:not(.beginner-mode) button.primary{background:#087b79;color:#fff;border-color:#087b79}
+body.theme-light:not(.beginner-mode) .node,body.theme-light:not(.beginner-mode) .phase,body.theme-light:not(.beginner-mode) .mapExplain,body.theme-light:not(.beginner-mode) .lane,body.theme-light:not(.beginner-mode) .mapWords span{background:#f0f6f2;color:#244a46;border-color:#c4d8cf}
+body.theme-light:not(.beginner-mode) .node h3,body.theme-light:not(.beginner-mode) .mapExplain strong{color:#164f4e}
+body.theme-light:not(.beginner-mode) .node.active,body.theme-light:not(.beginner-mode) .phase.active,body.theme-light:not(.beginner-mode) .lane.selected{background:#d8eee5;border-color:#449688}
+body.theme-light:not(.beginner-mode) .controls{background:#edf3f2f2}
+body.theme-light:not(.beginner-mode) .regbits button,body.theme-light:not(.beginner-mode) .laneBit{background:#e3ede8;color:#345c55}
+body.theme-light:not(.beginner-mode) .regbits button.one,body.theme-light:not(.beginner-mode) .laneBit.high{background:#bce7d7;color:#124c44}
+body.theme-light:not(.beginner-mode) .editor,body.theme-light:not(.beginner-mode) .editor textarea{background:#142a34;color:#e0f1ed}
+body.theme-light:not(.beginner-mode) .archTitle{fill:#e5f4ef}
+body.theme-light:not(.beginner-mode) #archDiagram .archSub{fill:#adc8c4}
+body.theme-light:not(.beginner-mode) #dialog,body.theme-light.beginner-mode #dialog{background:#f6faf7;color:#19343a;border-color:#b4cbc1}
+body.theme-light:not(.beginner-mode) #dialogBody{color:#3d5859}
+body.theme-light:not(.beginner-mode) #dialogBody b,body.theme-light:not(.beginner-mode) #dialogTitle{color:#183b3c}
+body.theme-light:not(.beginner-mode) #dialog .flashByte{background:#e5f1eb;color:#183b3c;border-color:#b7cec3}
+body.theme-light:not(.beginner-mode) #dialog .flashByte small{color:#214a48}
+body.theme-light:not(.beginner-mode) #dialog .flashByte.current{background:#bfe8d8;border-color:#087b79}
+body.theme-light:not(.beginner-mode) #dialog .address{color:#466760}
+.beginner-mode.theme-light #dialog .flashByte b,.beginner-mode.theme-light #dialog .flashByte small{color:#214a48}
+.compactCircuit{display:none}
+.flashByte small{font-size:11px}
+.beginner-mode.theme-dark .lessonNav button.active{color:#a5e6d6}
+body.theme-light:not(.beginner-mode) .mapTabs button.active{background:#cfeadf;color:#075c5b;border-color:#65a997}
+@media(max-width:700px){
+ .flashLine{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .flashLine .address{grid-column:1/-1}
+}
+@media(max-width:520px){
+ .learnCircuit svg,.sharedCircuit svg{display:none}
+ .compactCircuit{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px;color:#e2f6ef}
+ .compactCircuit>div:not(.compactFlow){background:#1b3941;border:1px solid #53757a;border-radius:7px;padding:6px;min-width:0}
+ .compactCircuit small,.compactCircuit b{display:block;overflow-wrap:anywhere}
+ .compactCircuit small{color:#bdd3cf;font-size:11px}
+ .compactCircuit b{font:650 12px var(--mono);color:#8aefd7}
+ .compactFlow{grid-column:1/-1;text-align:center;font-size:11px;color:#b8d4ce}
+}
+.iconOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.iconOptions button{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:12px;background:#1c333b;color:#e8f2ef;border:2px solid #48616a}
+.iconOptions button.chosenIcon{border-color:#6a8cff}
+.iconOptions img{width:min(100%,112px);height:auto;display:block}
+.iconOptions small{font:12px/1.4 var(--sans);color:inherit;opacity:.85}
+body.theme-light .iconOptions button{background:#e5ede9;color:#21443e;border-color:#b5c8c0}
+body.theme-light .iconOptions button.chosenIcon{border-color:#355bd6}
+
+/* Signals move during playback or briefly after a learner action. */
+body:not(.motion-live):not(.signal-pulse) .lWire,
+body:not(.motion-live):not(.signal-pulse) .wire,
+body:not(.motion-live):not(.signal-pulse) .connector,
+body:not(.motion-live):not(.signal-pulse) .archWire,
+body:not(.motion-live):not(.signal-pulse) #streamBits,
+body:not(.motion-live):not(.signal-pulse) .flowArrow{animation-play-state:paused!important}
+body:not(.motion-live):not(.signal-pulse) #streamBits{transform:none}
+[hidden]{display:none!important}
+.seekStatus{font-size:12px;color:var(--muted);align-self:center}
+.seekStatus:empty{display:none}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+ outline:3px solid #4289dc;outline-offset:3px
+}
+.learnGlossary{margin-top:10px;font-size:13px;color:var(--muted)}
+.learnGlossary summary{cursor:pointer;color:var(--cyan);font-weight:650}
+.learnGlossary dl{margin:8px 0;display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:6px 10px}
+.learnGlossary dt{font-weight:700;color:var(--text)}
+.learnGlossary dd{margin:0}
+.routeNode.passed{border-color:#68a895;color:#2e745f}
+.routeNode.active{box-shadow:inset 0 -3px #087b79}
+#logicDiagram.sharedCircuit svg{display:block;width:100%;max-height:250px}
+.flowArrow{display:block;font-size:18px;animation:arrowFlow 1s ease-in-out infinite}
+@keyframes arrowFlow{50%{transform:translateY(3px);opacity:.65}}
+@media(max-width:520px){
+ .compactCircuit{gap:5px;padding:9px}
+ .compactCircuit>div:not(.compactFlow){padding:7px}
+ .compactFlow{border-radius:6px;background:#193b42;padding:3px}
+ .compactFlow .flowArrow{line-height:1}
+ .learnGlossary dl{grid-template-columns:1fr;gap:2px}
+ .learnGlossary dd{margin-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+.circuitLegend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:5px 10px 9px;color:#c2d9d5;font-size:11px}
+.circuitLegend span{display:flex;align-items:center;gap:5px}
+.circuitLegend i{display:inline-block;width:12px;height:3px;border-radius:4px;background:#6be6c7}
+.circuitLegend span:nth-child(2) i{background:#b8a8fc}
+.circuitLegend small{font-size:11px;opacity:.9}
+@media(max-width:520px){.circuitLegend{padding:5px 8px}.circuitLegend small{display:none}}
+.learnFreeHint{font-size:12px;margin-top:8px;color:var(--muted)}
+.lResistor{fill:none;stroke:#63828a;stroke-width:2;stroke-linejoin:round}
+.lResistor.on,.flowTip{stroke:#6be6c7}
+.flowTip{fill:#6be6c7;stroke:none}.returnTip{fill:#b8a8fc}
+.streamrail{display:flex;align-items:center}
+.streamrail::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12px,#56d9ee35 12px 16px,transparent 16px 20px);background-size:20px 100%;animation:flow .8s linear infinite}
+.streamrail.reverse::before{animation-direction:reverse}
+#streamBits{position:relative;top:auto;left:auto;transform:none!important;animation:none!important;padding-left:6px}
+body:not(.motion-live):not(.signal-pulse) .streamrail::before{animation-play-state:paused}
+@keyframes railFlow{to{background-position:20px 0}}
+.streamrail::before{animation-name:railFlow}

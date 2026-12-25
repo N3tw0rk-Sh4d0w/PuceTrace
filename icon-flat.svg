@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="PuceTrace, monogramme PT plat">
+ <rect x="4" y="4" width="248" height="248" rx="48" fill="#eeeae0"/>
+ <g fill="none" stroke="#173239" stroke-width="14" stroke-linecap="square" stroke-linejoin="round">
+  <path d="M78 191V66H139L163 90V109L139 133H78"/>
+  <path d="M42 98H78M51 161H78M124 161H202M163 161V194"/>
+ </g>
+ <path d="M163 100H185L201 84" fill="none" stroke="#355bd6" stroke-width="12" stroke-linecap="square" stroke-linejoin="round"/>
+ <rect x="195" y="69" width="26" height="26" rx="5" fill="#355bd6"/>
+</svg>

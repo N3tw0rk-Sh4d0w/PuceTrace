@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="icon.svg">
+<title>PuceTrace — laboratoire des bits</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="beginner.css"><link rel="stylesheet" href="polish.css">
+</head>
+<body class="beginner-mode">
+<header>
+ <div class="brand"><img id="brandIcon" class="brandMark" src="icon.svg" alt=""><div><strong id="brandName">PuceTrace</strong><small>Laboratoire des bits</small></div></div>
+ <div class="headmeta"><span class="chip">ATmega328P</span><button id="themeToggle">Mode sombre</button><button id="chipLabOpen">Puces</button><button id="identityOpen">Identité</button><button id="modeSwitch" class="primary">Mode complet</button><button id="flashView">Mémoire Flash</button><button id="help">Guide</button></div>
+</header>
+<main>
+ <section id="beginner" aria-label="Parcours débutant">
+  <div class="learnHeading"><div><div class="eyebrow">PARCOURS DÉBUTANT · ATMEGA328P</div><h1>Comprendre les broches</h1><p>Une petite expérience à la fois, avec un résultat visible immédiatement.</p></div>
+   <button id="learnReset" class="quietLearn">↺ Recommencer</button></div>
+  <div class="learnProgress"><div class="progressTrack"><div id="learnProgressBar"></div></div><span id="learnProgressText"></span></div>
+  <nav id="lessonNav" class="lessonNav" aria-label="Leçons"></nav>
+  <div class="learnGrid">
+   <section class="panel learnVisual">
+    <div class="panelhead"><div><div class="eyebrow">OBSERVATION</div><h2>Registre et broche</h2></div><span id="learnPinBadge" class="learnPinBadge">PB5</span></div>
+    <div class="learnVisualBody">
+     <p class="learnHint">Sélectionnez une colonne. Chaque colonne correspond à une broche du port B.</p>
+     <div class="learnMatrix" id="learnMatrix"></div>
+     <div class="learnCircuit" id="learnCircuit"></div>
+     <div id="learnResult" class="learnResult" aria-live="polite"></div>
+     <details class="learnGlossary"><summary>Comprendre les mots du schéma</summary>
+      <dl><dt>Bit</dt><dd>Une case qui contient 0 ou 1. Dans chaque registre du port, une position correspond à une broche.</dd>
+      <dt>Pilote de sortie</dt><dd>Le circuit qui agit sur la tension de la broche quand DDR l’autorise.</dd>
+      <dt>Rappel interne</dt><dd>Une résistance qui tire doucement une entrée vers l’alimentation. Un bouton peut la relier à 0 volt.</dd>
+      <dt>Lecture PIN</dt><dd>La valeur observée sur la broche. Elle peut différer de PORT, qui mémorise une commande.</dd></dl>
+     </details>
+    </div>
+   </section>
+   <section class="panel learnTask">
+    <div class="panelhead"><div><div class="eyebrow" id="lessonNumber"></div><h2 id="lessonTitle"></h2></div></div>
+    <div class="taskBody">
+     <p id="lessonIntro" class="lessonIntro"></p>
+     <div class="taskBox"><span class="eyebrow">À VOUS DE JOUER</span><p id="lessonGoal"></p></div>
+     <button id="lessonAction" class="primary learnAction"></button>
+     <p id="lessonFeedback" class="lessonFeedback" aria-live="polite"></p>
+     <button id="lessonNext" class="nextLesson">Leçon suivante →</button>
+     <details class="learnDetails"><summary>Explorer librement</summary>
+      <div class="freeControls">
+       <label>Direction <select id="learnDir"><option value="0">0 · Entrée</option><option value="1">1 · Sortie</option></select></label>
+       <label>Valeur PORT <select id="learnPort"><option value="0">0</option><option value="1">1</option></select></label>
+       <label>Signal externe <select id="learnExt"><option value="free">Déconnecté</option><option value="0">0</option><option value="1">1</option></select></label>
+      </div>
+      <p id="learnFreeHint" class="learnFreeHint"></p>
+     </details>
+    </div>
+   </section>
+  </div>
+  <section class="panel learnCodePanel">
+   <div class="panelhead"><div><div class="eyebrow">LIEN AVEC LE CODE</div><h2>Ce que signifie l’écriture</h2></div></div>
+   <div class="learnCodeBody"><pre id="learnCode"></pre><p id="learnCodeText"></p></div>
+  </section>
+  <div class="learnDock"><button id="dockAction" class="primary"></button><button id="dockNext">Suite →</button></div>
+  <p class="learnFoot">Simulation pédagogique du port B. Les broches PB6 et PB7 ont des fonctions spéciales selon la carte. <button id="openAdvanced" class="textLearn">Explorer l’atelier complet →</button></p>
+ </section>
+ <div class="heading"><div><div class="eyebrow">ATELIER / AVR 8 BITS</div><h1>Du bit à la broche</h1><p>Suivez les octets du programme jusqu’au circuit logique.</p></div><div class="status"><i></i><span id="status">Préparation</span></div></div>
+ <div class="controls">
+  <button id="reset" title="Réinitialiser">↺ Reset</button>
+  <button id="micro" class="primary">Étape suivante →</button>
+  <button id="run">▶ Lecture</button>
+  <button id="gpio">Sauter à une E/S</button>
+  <button id="stopSeek" hidden>Annuler la recherche</button><span id="seekStatus" role="status" class="seekStatus"></span>
+  <select id="speed" aria-label="Vitesse"><option value="1400">Lent</option><option value="750" selected>Normal</option><option value="220">Rapide</option></select>
+ </div>
+ <section class="panel mapPanel">
+  <div class="panelhead"><div><div class="eyebrow">CARTE INTERACTIVE</div><h2>À l’intérieur de la puce</h2></div>
+   <div class="mapTabs"><button class="active" data-map="bits">Registres ↔ broches</button><button data-map="arch">Architecture</button></div></div>
+  <div id="bitsMap" class="mapBody">
+   <div class="mapIntro"><div><h3>Une colonne, une broche</h3><p>Pour le port B, le bit 5 de DDRB, PORTB et PINB correspond à PB5. Les autres colonnes suivent la même règle.</p></div><div id="mapPorts" class="mapTabs"><button data-port="B" class="active">B</button><button data-port="C">C</button><button data-port="D">D</button></div></div>
+   <div class="mapWords mono" id="mapWords"></div>
+   <div class="laneScroll"><div class="laneLayout">
+    <div class="laneLabels" aria-hidden="true"><span>Bit</span><span>DDR</span><span>PORT</span><span>Pilote</span><span>Broche</span><span>Retour</span><span>PIN</span></div>
+    <div id="lanes" class="lanes"></div>
+   </div></div>
+   <div class="mapLegend"><span><i class="legendDrive"></i> Pilote autorisé</span><span><i class="legendPull"></i> Rappel faible</span><span><i class="legendFeedback"></i> Lecture PIN</span></div>
+   <div class="mapExplain" id="mapExplain">Sélectionnez une colonne pour suivre sa broche.</div>
+   <div class="sharedFull"><div class="sharedLabel">Schéma de la broche sélectionnée</div><div id="fullSharedCircuit" class="sharedCircuit"></div><p id="fullSharedText"></p></div>
+   <div class="benchBar"><button id="mapMode">Banc libre</button><span id="mapModeStatus" class="muted"></span></div>
+   <div id="mapBenchHelp" hidden>
+    <div class="byteEditors">
+     <label>Écrire DDR <input id="benchDDR" value="00000000" maxlength="10" aria-label="Octet DDR"></label><button id="applyDDR">Appliquer</button>
+     <label>Écrire PORT <input id="benchPORT" value="00000000" maxlength="10" aria-label="Octet PORT"></label><button id="applyPORT">Appliquer</button>
+    </div>
+    <div id="byteError" class="message" role="status"></div>
+    <div class="benchCases"><button data-case="00">Entrée libre</button><button data-case="01">Entrée + rappel</button><button data-case="10">Sortie 0</button><button data-case="11">Sortie 1</button></div>
+    <div class="benchBar"><button id="writePin">Écrire 1 dans PIN</button><label>Signal externe <select id="mapExternal"><option value="free">Déconnecté</option><option value="0">0 logique</option><option value="1">1 logique</option></select></label></div>
+    <p class="muted">Cliquez sur un bit DDR ou PORT pour le basculer. Écrire 1 dans PIN bascule le verrou PORT correspondant. Le banc ne modifie pas le programme.</p>
+   </div>
+   <p class="mapNote">Schéma logique simplifié. PB6, PB7 et PC6 ont des fonctions spéciales selon la configuration. PC7 n’existe pas sur l’ATmega328P.</p>
+  </div>
+  <div id="archMap" class="mapBody" hidden>
+   <div class="mapIntro"><div><h3>Deux espaces de mémoire, un processeur</h3><p>Le CPU lit les instructions en Flash et échange des données avec la SRAM et les registres périphériques.</p></div></div>
+   <div id="archDiagram"></div><div class="mapExplain" id="archExplain"></div>
+   <div class="benchBar"><button id="archJump">Prochain échange du bloc</button><span id="archJumpMsg" class="muted"></span></div>
+  </div>
+ </section>
+ <div class="workspace">
+  <section class="panel architecture">
+   <div class="panelhead"><div><div class="eyebrow">01 / CHEMIN DES DONNÉES</div><h2>Processeur et bus</h2></div><span id="pc" class="tag mono">PC 0x0000</span></div>
+   <div class="phases" id="phases"></div>
+   <div class="busarea">
+    <div class="node" id="flashNode"><span class="eyebrow">MÉMOIRE</span><h3>Flash</h3><div class="sub">Instruction lue</div><div id="opcode" class="binary"></div><div class="mono muted" id="flashAddr"></div></div>
+    <div class="connector" id="conn1"><span>→</span></div>
+    <div class="node" id="cpuNode"><span class="eyebrow">CPU</span><h3 id="mnemonic">—</h3><div class="sub" id="operands">—</div><div id="cpuBits" class="binary"></div><div class="mono muted" id="flags"></div></div>
+    <div class="connector" id="conn2"><span>→</span></div>
+    <div class="node" id="ioNode"><span class="eyebrow">BUS DE DONNÉES</span><h3 id="ioName">E/S · SRAM</h3><div class="sub" id="ioAddr">En attente d’accès</div><div id="ioBits" class="binary"></div><div class="mono muted" id="ioType"></div></div>
+   </div>
+   <div class="bitstream"><div class="streamhead"><span id="streamLabel">Flash → CPU</span><span class="muted">Octet transmis</span></div><div class="streamrail"><div id="streamBits"></div></div></div>
+   <div class="explain"><div class="explainIcon" id="exIcon">↗</div><div><h3 id="exTitle">Lecture</h3><p id="exText"></p></div></div>
+  </section>
+  <section class="panel editorPanel">
+   <div class="panelhead"><div><div class="eyebrow">02 / PROGRAMME</div><h2>Éditeur C AVR</h2></div><span class="tag">avr-gcc</span></div>
+   <div class="editorbody">
+    <label for="example" class="muted">Expérience</label>
+    <select id="example"><option value="bits">Bits et LED sur PB5</option><option value="input">Bouton sur PB0</option><option value="alu">Masque et calcul en C</option><option value="memory">Flash → SRAM au démarrage</option><option value="pwm">PWM sur PD6</option></select>
+    <label for="optimization" class="muted">Optimisation du compilateur</label><select id="optimization"><option value="-Os">-Os · Taille</option><option value="-O0">-O0 · Sans optimisation</option><option value="-Og">-Og · Débogage</option><option value="-O2">-O2 · Vitesse</option><option value="-O3">-O3 · Vitesse élevée</option></select>
+    <div class="editor"><div id="lines"></div><textarea id="source" aria-label="Programme C AVR" spellcheck="false"></textarea></div>
+    <div class="actions"><button id="compile" class="primary">Compiler &amp; charger</button><button id="download">HEX ↓</button></div>
+    <div class="fileActions"><button id="openSource">Ouvrir .c</button><button id="saveSource">Enregistrer .c</button><input id="sourceFile" type="file" accept=".c,.h,text/plain" hidden></div>
+    <div id="compileMsg" role="status" class="message"></div>
+   </div>
+  </section>
+ </div>
+ <section class="panel circuit">
+  <div class="panelhead"><div><div class="eyebrow">03 / CIRCUIT DE LA BROCHE</div><h2>Du registre au signal</h2></div><div class="pinPicker"><label class="follow"><input type="checkbox" id="follow" checked> Suivre E/S</label><label for="pin">Broche</label><select id="pin"></select></div></div>
+  <div class="circuitGrid">
+   <div class="registers">
+    <div class="regtitle"><b>Registres du port <span id="portLabel">B</span></b><span class="muted">b7 → b0</span></div>
+    <div id="regRows"></div>
+    <div class="inputCtrl"><label for="external">Signal externe</label><select id="external"><option value="free">Déconnecté</option><option value="0">0 logique</option><option value="1">1 logique</option></select></div>
+   </div>
+   <div class="logic">
+    <div id="logicDiagram"></div>
+    <div id="pwmView"></div>
+    <details class="transistor" open><summary>Dans le pilote de sortie</summary><div id="transistorView"></div></details>
+    <div class="logicExplain"><h3 id="pinTitle"></h3><p id="pinText"></p></div>
+   </div>
+  </div>
+ </section>
+ <section class="panel history">
+  <div class="panelhead"><div><div class="eyebrow">04 / TRACE</div><h2>Dernières instructions</h2></div><span id="stats" class="tag mono"></span></div>
+  <div id="trace"></div>
+ </section>
+ <footer>Modèle pédagogique AVR · instructions prises en charge explicitement · horloge supposée 16 MHz</footer>
+</main>
+<dialog id="dialog"><div class="dialoghead"><h2 id="dialogTitle"></h2><button id="close">Fermer</button></div><div id="dialogBody"></div></dialog>
+<script src="circuit-shared.js"></script><script src="machine.js"></script><script src="app.js"></script><script src="maps.js"></script><script src="beginner.js"></script><script src="extras.js"></script>
+</body>
+</html>

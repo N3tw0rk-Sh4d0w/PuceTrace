@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="PuceTrace, variante par pistes">
+ <rect x="4" y="4" width="248" height="248" rx="48" fill="#173239"/>
+ <g fill="none" stroke="#eeeae0" stroke-width="14" stroke-linecap="square" stroke-linejoin="round">
+  <path d="M48 82H102L128 56H188"/>
+  <path d="M48 128H116L151 93H193"/>
+  <path d="M48 174H130L165 139H187"/>
+ </g>
+ <rect x="180" y="126" width="28" height="28" rx="5" fill="#91a5ff"/>
+</svg>

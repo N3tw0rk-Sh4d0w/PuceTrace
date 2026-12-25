@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="PuceTrace, monogramme PT lumineux">
+ <defs>
+  <filter id="light" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="7"/>
+  </filter>
+ </defs>
+ <rect x="4" y="4" width="248" height="248" rx="48" fill="#eeeae0"/>
+ <g fill="none" stroke="#173239" stroke-width="14" stroke-linecap="square" stroke-linejoin="round">
+  <path d="M78 191V66H139L163 90V109L139 133H78"/>
+  <path d="M42 98H78M51 161H78M124 161H202M163 161V194"/>
+ </g>
+ <g fill="#355bd6" opacity=".65" filter="url(#light)">
+  <path d="M163 100H185L204 81" fill="none" stroke="#355bd6" stroke-width="12" stroke-linecap="round"/>
+  <rect x="195" y="69" width="26" height="26" rx="5"/>
+ </g>
+ <path d="M163 100H185L201 84" fill="none" stroke="#355bd6" stroke-width="12" stroke-linecap="square" stroke-linejoin="round"/>
+ <rect x="195" y="69" width="26" height="26" rx="5" fill="#355bd6"/>
+ <rect x="200" y="74" width="8" height="4" rx="2" fill="#a9bcff"/>
+</svg>

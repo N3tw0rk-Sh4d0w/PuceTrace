@@ -1,0 +1,88 @@
+/* Guided learning view */
+#beginner{display:none}
+.beginner-mode{background:radial-gradient(ellipse at 10% 0,#e2f3ef,transparent 50%),#f4f6f3;color:#19343a;color-scheme:light;--text:#19343a;--muted:#526b70;--line:#d1dfdc;--cyan:#087b79;--gold:#a55b19;--green:#087b56;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+.beginner-mode main{display:block;max-width:1200px;margin:auto;padding:22px 24px 30px}
+.beginner-mode main>:not(#beginner){display:none!important}
+.beginner-mode #beginner{display:block}
+.beginner-mode header{background:#102a31;color:#effaf6;border-color:#315058;--cyan:#65dfce;--line:#36525a}
+.beginner-mode header button,.beginner-mode header .chip{background:#1b3942;color:#dcece9;border-color:#36525a}
+.beginner-mode header .primary{background:#67e1cb;color:#10352f;border-color:#67e1cb}
+.beginner-mode #beginner .panel{background:#fff;border:1px solid #d1dfdc;border-radius:16px;box-shadow:0 7px 22px #173a3210;overflow:hidden}
+.learnHeading{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.learnHeading h1{font-size:clamp(30px,4vw,49px);letter-spacing:-2px;margin:5px 0;line-height:1.12;color:#153d40}
+.learnHeading p{font-size:16px;color:#526b70}
+.beginner-mode .eyebrow{color:#54716f;font-size:10px;letter-spacing:1.5px}
+.quietLearn,.nextLesson,.learnDetails select,.benchLearn{background:#fff;border:1px solid #c7d9d6;color:#20494a;border-radius:9px;padding:8px 12px;font-weight:650}
+.learnProgress{display:flex;align-items:center;gap:12px;margin:18px 0 11px;font-size:12px;font-weight:650;color:#4c6868}
+.progressTrack{height:5px;background:#d4e3df;border-radius:10px;flex:1;overflow:hidden}
+#learnProgressBar{height:100%;background:#087b79;border-radius:10px;transition:width .25s}
+.lessonNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:15px}
+.lessonNav button{display:flex;align-items:center;text-align:left;gap:7px;background:#fff;color:#456367;border:1px solid #ccded9;border-radius:10px;padding:9px 8px;min-height:49px;font-size:12px;line-height:1.25}
+.lessonNav .n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#e6efeb;color:#496660;font:700 12px var(--mono)}
+.lessonNav button.active{border-color:#087b79;background:#e2f3ee;color:#075c5b;box-shadow:inset 0 0 0 1px #087b79}
+.lessonNav button.active .n{background:#087b79;color:white}.lessonNav button.done .n{background:#cceadd;color:#086340}
+.learnGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,.85fr);gap:14px;align-items:start}
+.learnVisual .panelhead,.learnTask .panelhead,.learnCodePanel .panelhead{background:#fff;border-color:#d9e5e1;padding:13px 16px}
+.beginner-mode h2{font-size:19px;color:#193b3e;letter-spacing:-.55px}
+.learnPinBadge{font:700 14px var(--mono);color:#076c69;background:#def4eb;border:1px solid #a9ddcd;padding:5px 10px;border-radius:18px}
+.learnVisualBody,.taskBody,.learnCodeBody{padding:14px 16px}
+.learnHint,.learnCodeBody p,.learnFoot,.lessonIntro,.lessonFeedback,.learnDetails{color:#50696e}
+.learnHint{font-size:13px;margin-bottom:10px}
+.learnMatrix{display:grid;gap:4px;grid-template-columns:minmax(64px,1.8fr) repeat(8,minmax(23px,1fr));align-items:center}
+.mLabel{font:600 11px var(--mono);color:#38585a;line-height:1.2}
+.mCell,.mHead{min-width:0;border:1px solid #d2e1de;border-radius:6px;background:#f2f7f4;color:#4e6669;font:650 12px/1.2 var(--mono);text-align:center;padding:5px 0}
+.mHead{cursor:pointer;background:#fff;padding:5px 0;font-size:11px}
+.mCell.one{background:#087b79;color:#fff;border-color:#087b79}
+.mCell.sel,.mHead.sel{outline:2px solid #bf7124;outline-offset:1px;position:relative;z-index:1}
+.mHead:disabled{opacity:.55;cursor:default}
+.learnCircuit{margin-top:13px;background:#112c33;border:1px solid #28474c;border-radius:12px;overflow:hidden}
+.learnCircuit svg{display:block;width:100%;height:auto;max-height:215px}
+.lWire{fill:none;stroke:#567078;stroke-width:2;stroke-linejoin:round}
+.lWire.active{stroke:#6be6c7;stroke-width:3;stroke-dasharray:7 4;animation:learnFlow .9s linear infinite}
+.lWire.return{stroke:#b8a8fc;stroke-width:2.5;stroke-dasharray:5 4;animation:learnFlow .9s linear infinite}
+@keyframes learnFlow{to{stroke-dashoffset:-22}}
+.lBox{fill:#1b3941;stroke:#53757a;stroke-width:1.5}.lBox.on{fill:#17594f;stroke:#6be6c7}
+.lText{fill:#e8f8f1;font:650 14px var(--mono)}.lSmall{fill:#b2cac8;font:11px var(--sans)}.lValue{fill:#76ead0;font:700 19px var(--mono)}
+.learnResult{margin-top:10px;border-left:3px solid #087b79;background:#e8f5ef;border-radius:5px 9px 9px 5px;padding:9px 11px;font-size:14px;color:#254c47}
+.learnResult b{color:#075c5b}
+.lessonIntro{font-size:15px;margin-bottom:12px}
+.taskBox{background:#f0f6f2;border:1px solid #d1e3d9;border-radius:10px;padding:11px;margin-bottom:12px}
+.taskBox p{font-size:14px;color:#294b46;margin-top:4px}
+.beginner-mode #beginner .primary{background:#087b79;border-color:#087b79;color:#fff}
+.learnAction,.nextLesson{width:100%;padding:10px 12px;text-align:center;font-size:14px}
+.nextLesson{margin-top:7px;background:#e6f3ed;border-color:#acd3c2;color:#12624d}
+.nextLesson:disabled,.learnAction:disabled{opacity:.55;cursor:default}
+.lessonFeedback{font-size:13px;min-height:20px;margin:9px 0 1px}
+.lessonFeedback.success{color:#086749;font-weight:650}
+.learnDetails{margin-top:14px;border-top:1px solid #dce7e2;padding-top:9px;font-size:13px}
+.learnDetails summary{cursor:pointer;color:#08716e;font-weight:650}
+.freeControls{display:grid;gap:7px;margin-top:8px}
+.freeControls label{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.freeControls select{padding:5px 7px;font-size:12px;max-width:145px}
+.learnCodePanel{margin-top:14px}.learnCodeBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:center}
+.learnCodeBody pre{margin:0;background:#143039;color:#dcf5e9;padding:11px 13px;border-radius:9px;font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.learnCodeBody pre .codeCurrent{background:#28554e;color:#9df0d3;display:block;border-radius:3px}
+.learnCodeBody p{font-size:14px}
+.learnFoot{margin-top:12px;font-size:12px}
+.textLearn{border:0;background:transparent;color:#087b79;padding:2px 4px;text-decoration:underline}
+.learnRoute{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.routeNode{background:#edf4ef;border:1px solid #d3e0d9;padding:7px 5px;border-radius:8px;text-align:center;font-size:11px;color:#47645d}
+.routeNode.active{background:#d6efe4;border-color:#087b79;color:#075c5b;font-weight:700}
+@media(max-width:850px){.beginner-mode main{padding:15px}.lessonNav{grid-template-columns:repeat(3,1fr)}.learnGrid{grid-template-columns:minmax(0,1.25fr) minmax(245px,.85fr)}}
+@media(max-width:650px){
+ .beginner-mode main{padding:12px 10px}.learnHeading{align-items:start}.learnHeading h1{font-size:30px;letter-spacing:-1.4px}.learnHeading p{font-size:13px}
+ .quietLearn{padding:6px;font-size:11px;white-space:nowrap}.lessonNav{gap:4px}.lessonNav button{padding:5px;min-height:40px;font-size:10px;gap:4px}.lessonNav .n{width:18px;height:18px;font-size:10px}
+ .learnGrid,.learnCodeBody{grid-template-columns:1fr;gap:9px}.learnVisualBody,.taskBody,.learnCodeBody{padding:10px}
+ .learnMatrix{grid-template-columns:minmax(47px,1.6fr) repeat(8,minmax(19px,1fr));gap:3px}.mLabel,.mHead,.mCell{font-size:10px}.mCell,.mHead{padding:4px 0}
+ .beginner-mode header .chip,.beginner-mode .brand small{display:none}.beginner-mode .headmeta{gap:5px}.beginner-mode .headmeta button{font-size:11px;padding:6px 8px}
+ .learnCircuit svg{max-height:160px}.learnCodePanel{margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){.lWire{animation:none!important}#learnProgressBar{transition:none}}
+.learnDock{display:none}
+@media(max-width:650px){
+ .beginner-mode main{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .beginner-mode .learnDock{position:fixed;z-index:8;bottom:0;left:0;right:0;display:flex;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#f4f8f4;border-top:1px solid #c7d9d6;box-shadow:0 -4px 15px #193b3020}
+ .learnDock button{padding:9px 10px;border-radius:9px;font-size:13px}
+ .learnDock .primary{flex:1;background:#087b79;border:1px solid #087b79;color:white}
+ .learnDock #dockNext{background:#e2f2e8;border:1px solid #b5d4c5;color:#155c48}
+}
