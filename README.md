@@ -44,7 +44,7 @@ Le lien **Architectures** ouvre un laboratoire logique pour le STM32F103C8 et l�
 
 Les opérations de ce laboratoire sont pédagogiques. Le code C affiché est indicatif et n’est pas compilé. **La compilation et l’émulation d’instructions restent réservées à l’ATmega328P.**
 
-Le bouton **Puces** ouvre aussi un comparateur GPIO pour l’ATmega328P, l’ATmega2560, le STM32F103C8 et l’ESP32 classique. Le bouton **Identité** permet de choisir et télécharger les variantes de l’icône PT. Le thème clair ou sombre est mémorisé dans le navigateur.
+Le bouton **Puces** ouvre aussi un comparateur GPIO pour l’ATmega328P, l’ATmega2560, le STM32F103C8 et l’ESP32 classique. Les fichiers de l’icône PT restent disponibles dans le projet pour les développeurs. Le thème clair ou sombre est mémorisé dans le navigateur.
 
 ## Limites du modèle
 

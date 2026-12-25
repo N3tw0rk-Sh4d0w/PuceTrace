@@ -1,4 +1,4 @@
-/* Appearance, provisional identity and comparative GPIO teaching lab. */
+/* Appearance and comparative GPIO teaching lab. */
 'use strict';
 const X=id=>document.getElementById(id);
 let themeChoice=null;
@@ -15,27 +15,6 @@ X('themeToggle').onclick=()=>{
  try{localStorage.setItem('silicium-theme',themeChoice)}catch(_){}
  refreshTheme();
 };
-let iconChoice='icon.svg';
-try{let saved=localStorage.getItem('pucetrace-icon-v2');if(['icon.svg','icon-flat.svg'].includes(saved))iconChoice=saved}catch(_){}
-function applyIcon(file){
- if(!['icon.svg','icon-flat.svg'].includes(file))return;
- iconChoice=file;X('brandIcon').src=file;X('appFavicon').href=file;
- try{localStorage.setItem('pucetrace-icon-v2',file)}catch(_){}
-}
-function identityDialog(){
- dialog('PuceTrace · identité visuelle',`<p>Le monogramme PT reprend les angles et les pistes du P initial.</p>
- <div class="iconOptions">
-  <button data-icon="icon.svg" class="${iconChoice==='icon.svg'?'chosenIcon':''}"><img src="icon.svg" alt=""><b>PT lumineux</b><small>Halo bleu concentré sur le contact.</small></button>
-  <button data-icon="icon-flat.svg" class="${iconChoice==='icon-flat.svg'?'chosenIcon':''}"><img src="icon-flat.svg" alt=""><b>PT sans lumière</b><small>Version plate pour les petites tailles.</small></button>
- </div>
- <p><a href="${iconChoice}" download>SVG choisi</a> · <a href="${iconChoice==='icon.svg'?'icon-512.png':'icon-flat-512.png'}" download>PNG 512 px</a> · <a href="icon-mono.svg" download>Monochrome</a></p>
- <p>Pour modifier les formes, ouvrez le SVG dans <a href="https://inkscape.org/" target="_blank" rel="noreferrer">Inkscape</a> ou <a href="https://penpot.app/" target="_blank" rel="noreferrer">Penpot</a>.</p>`);
-}
-X('identityOpen').onclick=identityDialog;
-X('dialogBody').addEventListener('click',e=>{
- let b=e.target.closest('[data-icon]');if(b){applyIcon(b.dataset.icon);identityDialog()}
-});
-applyIcon(iconChoice);
 const chipProfiles={
  '328':{name:'ATmega328P',family:'AVR · 8 bits',pin:'PB5',pins:['PB0','PB1','PB2','PB3','PB4','PB5'],kind:'avr',note:'Compilation et simulation AVR disponibles dans le mode complet.'},
  '2560':{name:'ATmega2560',family:'AVR · 8 bits',pin:'PB5',pins:['PB0','PB1','PB2','PB3','PB4','PB5','PB6','PB7'],kind:'avr',note:'Comparateur GPIO pédagogique. Compilation et exécution de cette puce à intégrer.'},

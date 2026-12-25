@@ -49,10 +49,6 @@ body.beginner-mode.theme-dark{background:radial-gradient(ellipse at 10% 0,#193b4
 .beginner-mode.theme-dark #dialog .flashByte b,.beginner-mode.theme-dark #dialog .flashByte small,.beginner-mode.theme-dark #dialog .address{color:#cde6df}
 .beginner-mode.theme-dark #dialog .flashByte.current{background:#23564c;border-color:#72e0c8}
 .beginner-mode.theme-dark .learnDock{background:#1b3035;border-color:#3c5659}
-.identityPreview{display:flex;align-items:center;gap:14px;padding:10px 0}
-.identityPreview img{width:88px;height:88px}
-.identityChoices{display:grid;gap:7px;margin:9px 0}
-.identityChoices button{text-align:left;white-space:normal}
 .chipCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .chipCard{padding:10px;border:1px solid #65808a;border-radius:9px}
 .chipCard button{margin-top:6px}
@@ -108,13 +104,6 @@ body.theme-light:not(.beginner-mode) .mapTabs button.active{background:#cfeadf;c
  .compactCircuit b{font:650 12px var(--mono);color:#8aefd7}
  .compactFlow{grid-column:1/-1;text-align:center;font-size:11px;color:#b8d4ce}
 }
-.iconOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.iconOptions button{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:12px;background:#1c333b;color:#e8f2ef;border:2px solid #48616a}
-.iconOptions button.chosenIcon{border-color:#6a8cff}
-.iconOptions img{width:min(100%,112px);height:auto;display:block}
-.iconOptions small{font:12px/1.4 var(--sans);color:inherit;opacity:.85}
-body.theme-light .iconOptions button{background:#e5ede9;color:#21443e;border-color:#b5c8c0}
-body.theme-light .iconOptions button.chosenIcon{border-color:#355bd6}
 
 /* Signals move during playback or briefly after a learner action. */
 body:not(.motion-live):not(.signal-pulse) .lWire,
